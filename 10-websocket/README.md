@@ -1,25 +1,25 @@
-# Step 10: WebSocket
+# Шаг 10: WebSocket
 
-> Want to interact with you agent programatically?
+> Взаимодействие с агентом из кода.
 
-## Prerequisites
+## Подготовка
 
 ```bash
 cp default_workspace/config.example.yaml default_workspace/config.user.yaml
-# Edit config.user.yaml to add your API key
-# Uncomment api section
+# Укажите API-ключ
+# Раскомментируйте секцию api при необходимости
 ```
 
-## What We Will Build
+## Что собираем
 
-Programmatic access via WebSocket. 
+Доступ к потоку событий по WebSocket.
 
 <img src="10-websocket.svg" align="center" width="100%" />
 
-## Key Components
+## Ключевые части
 
-- **WebSocketWorker** - Manages WebSocket connections and broadcasts events
-- **WebSocket Handle** - Web server with WebSocket endpoint
+- **WebSocketWorker** — соединения и рассылка событий
+- **HTTP/Web** — эндпоинт WebSocket
 
 [src/mybot/server/websocket_worker.py](src/mybot/server/websocket_worker.py)
 
@@ -70,7 +70,7 @@ def create_app(context: SharedContext) -> FastAPI:
     return app
 ```
 
-## Try it out
+## Запуск
 
 ```bash
 cd 10-websocket
@@ -80,7 +80,7 @@ uv run my-bot server
 # INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
 ```
 
-In another shell
+В другом терминале:
 
 ``` bash
 wscat -c ws://localhost:8000/ws
@@ -90,6 +90,6 @@ wscat -c ws://localhost:8000/ws
 >
 ```
 
-## What's Next
+## Дальше
 
-[Step 11: Multi-Agent Routing](../11-multi-agent-routing/) - Route messages to specialized agents.
+[Шаг 11: маршрутизация агентов](../11-multi-agent-routing/) — разные агенты под разные источники

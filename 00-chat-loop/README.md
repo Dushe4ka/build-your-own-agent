@@ -1,27 +1,27 @@
-# Step 00: Just a Chat Loop
+# Шаг 00: просто чат-цикл
 
-> All agents start with a simple chat loop.
+> Любой агент начинается с простого цикла «ввод → ответ».
 
-## Prerequisites
+## Подготовка
 
-Copy the config file and add your API key:
+Скопируйте конфиг и добавьте ключ API:
 
 ```bash
 cp default_workspace/config.example.yaml default_workspace/config.user.yaml
-# Edit config.user.yaml to add your API key
+# Отредактируйте config.user.yaml и укажите API-ключ
 ```
 
-## What We will Build?
+## Что собираем
 
-The foundation of any AI agent, a simple chat loop that takes user input and gets responses from the LLM.
+Основа любого ИИ-агента: цикл, который читает ввод пользователя и получает ответ от LLM.
 
 <img src="00-chat-loop.svg" align="center" width="100%" />
 
-## Key Components
+## Ключевые части
 
-- **ChatLoop**: Handles user input and displays responses
-- **LLM Call**: Sends message history to the LLM provider and get response back.
-- **Session**: Manages conversation state and message history, LLM always see the full history.
+- **ChatLoop**: ввод и вывод в консоль
+- **LLM Call**: история сообщений уходит в провайдера, приходит ответ
+- **Session**: состояние диалога и история; модель всегда видит полную историю
 
 [src/mybot/cli/chat.py](src/mybot/cli/chat.py)
 
@@ -101,13 +101,13 @@ class LLMProvider:
 ```
 
 
-## Try it out
+## Запуск
 
 ```bash
 cd 00-chat-loop
 uv run my-bot chat
 
-# Type 'quit' or 'exit' to end the session.
+# Введите 'quit' или 'exit', чтобы выйти.
 
 # You: Hello, who is this?
 # pickle: Meow! Hello there! I'm Pickle, your friendly cat assistant. 🐾
@@ -115,6 +115,6 @@ uv run my-bot chat
 # pickle: Nice to meet you, Zane! *purrs happily* 🐱
 ```
 
-## What's Next
+## Дальше
 
-[Step 01: Tools](../01-tools/) - Give your agent the ability to take actions
+[Шаг 01: инструменты](../01-tools/) — агент начинает совершать действия

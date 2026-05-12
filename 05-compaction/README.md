@@ -1,39 +1,39 @@
-# Step 05: Compaction
+# Шаг 05: сжатие контекста (compaction)
 
-> Pack you history and carry on...
+> Упаковать историю и продолжить.
 
-## Prerequisites
+## Подготовка
 
-Same as Step 00 - copy the config file and add your API key:
+Как в шаге 00:
 
 ```bash
 cp default_workspace/config.example.yaml default_workspace/config.user.yaml
-# Edit config.user.yaml to add your API key
+# Отредактируйте config.user.yaml и укажите API-ключ
 ```
 
-## What We will Build?
+## Что собираем
 
-Long conversations eventually hit context limits. Compaction solves this by summarizing old messages and rolling over to a fresh session.
+Длинные диалоги упираются в лимит контекста. Compaction суммирует старые сообщения и переводит диалог в «свежую» сессию с сохранённым смыслом.
 
 <img src="05-compaction.svg" align="center" width="100%" />
 
-- Context over threshold?
-- Truncate oversized tool result.
-- Still oversize?
-- Summarize old messages.
-- Rolling over to new session.
+- Превышен порог по токенам?
+- Обрезаем слишком большие ответы инструментов.
+- Всё ещё много?
+- Суммируем старые сообщения.
+- Переходим на новую сессию.
 
 
-## Key Components
+## Ключевые части
 
-- **Token Estimation**: Uses litellm's token_counter for accurate estimates
-- **Truncation Strategy**: First truncates large tool results, then summarizes old messages
-- **Context Compaction**: Summarize old messages, and use that as the first few prompts of a new session.
-- **Commands**: `/compact` (manual), `/context` (show usage)
+- **Оценка токенов**: `token_counter` из litellm
+- **Стратегия усечения**: сначала большие tool results, затем суммаризация
+- **Compaction**: свёртка старого диалога в начало новой сессии
+- **Команды**: `/compact` (вручную), `/context` (статистика)
 
 
 
-[src/mybot/core/context_guard.py](src/mybot/core/context_guard.py) - New file
+[src/mybot/core/context_guard.py](src/mybot/core/context_guard.py) — новый файл
 
 ```python
 @dataclass
@@ -57,7 +57,7 @@ class ContextGuard:
         return await self._compact_messages(state)
 ```
 
-[src/mybot/core/agent.py](src/mybot/core/agent.py) - Integration
+[src/mybot/core/agent.py](src/mybot/core/agent.py) — интеграция
 
 ```python
 async def chat(self, message: str) -> str:
@@ -70,13 +70,12 @@ async def chat(self, message: str) -> str:
         content, tool_calls = await self.agent.llm.chat(messages, tool_schemas)
 ```
 
-## Try it out
+## Запуск
 
 ```bash
 cd 05-compaction
 uv run my-bot chat
 
-# Check context usage anytime:
 # You: /context
 # **Messages:** 12
 # **Tokens:** 15,420 (9.6% of 160,000 threshold)
@@ -85,6 +84,6 @@ uv run my-bot chat
 # ✓ Context compacted. 8 messages retained.
 ```
 
-## What's Next
+## Дальше
 
-[Step 06: Web Tools](../06-web-tools/) - Add web search and URL reading capabilities
+[Шаг 06: веб-инструменты](../06-web-tools/) — поиск и чтение URL

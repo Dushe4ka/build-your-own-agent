@@ -1,28 +1,28 @@
-# Step 11: Multi-Agent Routing
+# Шаг 11: маршрутизация нескольких агентов
 
-> Route right job to right agent.
+> Нужная задача — нужному агенту.
 
-## Prerequisites
+## Подготовка
 
-Same as Step 10 - copy the config file and add your API key:
+Как в шаге 10:
 
 ```bash
 cp default_workspace/config.example.yaml default_workspace/config.user.yaml
-# Edit config.user.yaml to add your API keys
+# Укажите ключи в config.user.yaml
 ```
 
-## What We Will Build
+## Что собираем
 
-Route messages to different agents based on where they come from. 
+Маршрутизация сообщений к разным агентам в зависимости от источника.
 
 <img src="11-multi-agent-routing.svg" align="center" width="100%" />
 
-## Key Components
+## Ключевые части
 
-- **AgentLoader** - Agent Discoveries for multi agent definition support
-- **RoutingTable** - Routes sources to agents using regex bindings with tiered specificity
-- **Binding** - A source pattern + agent mapping with automatic tier computation
-- **New Commands** - `/route`, `/bindings`, `/agents` for managing multi-agent setup
+- **AgentLoader** — обнаружение нескольких определений агентов
+- **RoutingTable** — привязки источников к агентам через regex и уровни специфичности
+- **Binding** — шаблон источника + агент + вычисляемый tier
+- **Команды** — `/route`, `/bindings`, `/agents`
 
 [src/mybot/core/agent_loader.py](src/mybot/core/agent_loader.py)
 
@@ -35,7 +35,7 @@ class AgentLoader:
         )
 ```
 
-Define customized agent in `<workspace>/agents/<agent_id>/AGENT.md`
+Свой агент: `<workspace>/agents/<agent_id>/AGENT.md`
 
 [src/mybot/core/routing.py](src/mybot/core/routing.py)
 
@@ -92,8 +92,8 @@ class RoutingTable:
         return session.session_id
 ```
 
-- **Tiered Routing Rules**: Find rules matching inbound source, starting from most specific rules.
-- **Default Fallback**: Fall back to global default agent if no rules match.
+- **Уровни правил**: сначала более специфичные привязки
+- **По умолчанию**: если ничего не подошло — глобальный default-агент
 
 
 [src/mybot/server/channel_worker.py](src/mybot/server/channel_worker.py)
@@ -110,7 +110,7 @@ async def callback(message: str, source: EventSource) -> None:
     await self.context.eventbus.publish(event)
 ```
 
-## Try it out
+## Запуск
 
 ```bash
 cd 11-multi-agent-routing
@@ -128,6 +128,6 @@ uv run my-bot agents chat
 # pickle: ✓ Route bound: `platform-ws:*` → `cookie`
 ```
 
-## What's Next
+## Дальше
 
-[Step 12: Cron + Heartbeat](../12-cron-heartbeat/) - Scheduled tasks and health monitoring.
+[Шаг 12: Cron и heartbeat](../12-cron-heartbeat/) — расписание и фоновые задачи

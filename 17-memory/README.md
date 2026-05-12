@@ -1,31 +1,31 @@
-# Step 17: Memory
+# Шаг 17: память
 
-> Remember me!
+> Запомни меня!
 
-## Prerequisites
+## Подготовка
 
-Same as Step 09 - copy the config file and add your API key:
+Как в шаге 09:
 
 ```bash
 cp default_workspace/config.example.yaml default_workspace/config.user.yaml
-# Edit config.user.yaml to add your API key
+# Укажите API-ключ в config.user.yaml
 ```
 
-## What We Will Build
+## Что собираем
 
-Long-term memory across all conversations. 
+Долговременная память сквозь разные разговоры.
 
 ```
 pickle: @cookie Do you know <topic> about user?
 cookie: Yes, <content>.
 ```
 
-## Key Components
+## Ключевые части
 
-- **Memory agent** - Specialized agent for memory management
+- **Агент памяти** — отдельный агент для хранения и выборки
 - [default_workspace/agents/cookie/AGENT.md](../default_workspace/agents/cookie/AGENT.md)
 
-## Try it out
+## Запуск
 
 ```bash
 cd 17-memory
@@ -40,30 +40,30 @@ uv run my-bot chat
 # Pickle: Based on your memory, you name is Zane! Hi Zane! 😸
 ```
 
-## Note
+## Заметка
 
-This implementation uses **Specialized Agent** approach. Alternatives include:
+Здесь используется подход **специализированного агента**. Альтернативы:
 
-| Approach | Description |
+| Подход | Описание |
 |----------|-------------|
-| **Specialized Agent** (this) | Dedicated memory agent accessed via dispatch |
-| **Direct Tools** | Memory tools in main agent |
-| **Skill-Based** | Using CLI tools like grep |
-| **Vector Database** | Semantic search over embeddings |
+| **Специализированный агент** (здесь) | Отдельный memory-агент через dispatch |
+| **Прямые инструменты** | Инструменты памяти у основного агента |
+| **Через навыки** | CLI вроде grep |
+| **Векторная БД** | семантический поиск по эмбеддингам |
 
-### Memory Directory Structure (Pickle Bot)
+### Каталог памяти (pickle-bot)
 
 ```
 memories/
 ├── topics/
-│   ├── preferences.md    # User preferences
-│   └── identity.md       # User info
+│   ├── preferences.md    # Предпочтения
+│   └── identity.md       # Кто пользователь
 ├── projects/
-│   └── my-project.md     # Project-specific notes
+│   └── my-project.md     # Заметки по проекту
 └── daily-notes/
-    └── 2024-01-15.md     # Daily journal
+    └── 2024-01-15.md     # Дневник
 ```
 
-## What's Next
+## Дальше
 
-Deploy, extend, and customize!
+Деплой, расширение и кастомизация под себя.

@@ -1,29 +1,29 @@
-# Step 02: Skills
+# Шаг 02: навыки (Skills)
 
-> Extend your agent with `SKILL.md`.
+> Расширяйте агента через `SKILL.md`.
 
-Skills are lazy loaded capability referencing [official doc](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) for more details.
+Навыки подгружаются лениво; см. [официальную документацию](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview).
 
-## Prerequisites
+## Подготовка
 
-Same as Step 00 - copy the config file and add your API key:
+Как в шаге 00:
 
 ```bash
 cp default_workspace/config.example.yaml default_workspace/config.user.yaml
-# Edit config.user.yaml to add your API key
+# Отредактируйте config.user.yaml и укажите API-ключ
 ```
 
-## What We will Build?
+## Что собираем
 
-Skills are lazy loaded capabilities at runtime. It isn't something Openclaw invented, but an open standard. Reference the [official document](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) for more info.
+Навыки — это возможности, подключаемые в рантайме. Это не изобретение OpenClaw, а открытый подход. Подробнее — в [документации](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview).
 
 <img src="02-skills.svg" align="center" width="100%" />
 
-## Key Components
+## Ключевые части
 
-- **SkillDef**: Skill definitions (id, name, description, content)
-- **SKILL.md**: YAML frontmatter + markdown body format
-- **skill tool**: Dynamic tool that lists available skills and loads content on-demand
+- **SkillDef**: описание навыка (id, name, description, content)
+- **SKILL.md**: YAML frontmatter + тело в Markdown
+- **skill tool**: динамический инструмент — список навыков и загрузка содержимого по запросу
 
 
 
@@ -48,27 +48,27 @@ def create_skill_tool(skill_loader: "SkillLoader"):
     return skill_tool
 ```
 
-## Notes
+## Заметки
 
-Openclaw does not implement skill system with a separate tool. Instead, it uses **system prompt injection with file reading**.
+В OpenClaw навыки не обязательно оформлены отдельным инструментом: часто используется **инъекция в системный промпт и чтение файлов**.
 
-### Two Approaches to Skills
+### Два подхода к навыкам
 
-**Tool Approach (this tutorial):**
-- Dedicated `skill` tool lists available skills and loads content
-- Tool schema includes skill metadata in its description
-- Agent calls `skill` tool to get skill content
-- Self-contained skill discovery and loading
+**Через инструмент (этот туториал):**
+- Отдельный инструмент `skill` перечисляет навыки и подгружает контент
+- Метаданные навыков попадают в описание схемы инструмента
+- Агент вызывает `skill`, чтобы получить текст навыка
+- Обнаружение и загрузка самодостаточны
 
-**System Prompt Approach (OpenClaw):**
-- Skill metadata (id, name, description) injected into system prompt
-- Agent uses standard `read` tool to read SKILL.md
-- No specialized skill tool needed
-- Simpler tool registry
+**Через системный промпт (OpenClaw):**
+- Метаданные (id, name, description) в системном промпте
+- Агент читает SKILL.md обычным инструментом `read`
+- Отдельный skill-tool не нужен
+- Проще реестр инструментов
 
-> To implementing skills as part of system prompt, inject that as one more layer of prompt as mentioned [Step 13: Multi-Layer Prompts](../13-multi-layer-prompts/).
+> Чтобы встроить навыки в системный промпт, добавьте ещё один слой промпта, как в [шаге 13: многослойные промпты](../13-multi-layer-prompts/).
 
-## Try it out
+## Запуск
 
 ```bash
 cd 02-skills
@@ -86,6 +86,6 @@ uv run my-bot chat
 # pickle: [Loads and create a weather-info skill]
 ```
 
-## What's Next
+## Дальше
 
-[Step 03: Persistence](../03-persistence/) - Remember conversations across sessions
+[Шаг 03: персистентность](../03-persistence/) — помнить диалоги между запусками

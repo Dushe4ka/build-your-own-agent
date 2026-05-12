@@ -1,25 +1,25 @@
-# Step 08: Config Hot Reload
+# Шаг 08: горячая перезагрузка конфига
 
-> Edit without restart.
+> Правки без перезапуска сервера.
 
-## Prerequisites
+## Подготовка
 
-Same as Step 06 - copy the config file and add your API key:
+Как в шаге 06:
 
 ```bash
 cp default_workspace/config.example.yaml default_workspace/config.user.yaml
-# Edit config.user.yaml to add your API keys
+# Укажите ключи в config.user.yaml
 ```
 
-## What We Will Build
+## Что собираем
 
 <img src="08-config-hot-reload.svg" align="center" width="100%" />
 
 
-## Key Components
+## Ключевые части
 
-- **ConfigReloader** - Watches workspace for config file changes using watchdog
-- **Config Merging** - Runtime config overrides user config via deep merge
+- **ConfigReloader** — отслеживание изменений через watchdog
+- **Слияние конфигов** — runtime поверх user через deep merge
 
 
 [src/mybot/utils/config.py](src/mybot/utils/config.py)
@@ -65,12 +65,12 @@ class ConfigHandler(FileSystemEventHandler):
             self._config.reload()
 ```
 
-## Try it out
+## Запуск
 
-Actually nothing should be different from previous step...
+Снаружи поведение может совпадать с предыдущим шагом.
 
-Impatient reader can skip to [Step 09: Channels](../09-channels/).
+Можно сразу открыть [шаг 09: каналы](../09-channels/).
 
-## What's Next
+## Дальше
 
-[Step 09: Channels](../09-channels/)  - multi-platform support for CLI, Telegram, and other interfaces.
+[Шаг 09: каналы](../09-channels/) — CLI, Telegram и другие интерфейсы

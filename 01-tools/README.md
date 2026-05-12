@@ -1,27 +1,27 @@
-# Step 01: Give your agent a tool.
+# Шаг 01: дать агенту инструмент
 
-> Simple tools are more powerful than you think. Read, Write, Bash is enough.
+> Простые инструменты сильнее, чем кажется. Read, Write, Bash — уже многое.
 
-## Prerequisites
+## Подготовка
 
-Same as Step 00 - copy the config file and add your API key:
+Как в шаге 00 — скопируйте конфиг и добавьте ключ API:
 
 ```bash
 cp default_workspace/config.example.yaml default_workspace/config.user.yaml
-# Edit config.user.yaml to add your API key
+# Отредактируйте config.user.yaml и укажите API-ключ
 ```
 
-## What We will Build?
+## Что собираем
 
-Giving the agent the ability to actually *do* things, from chatting only to taking real actions.
+Переход от «только болтает» к реальным действиям в окружении.
 
 <img src="01-tools.svg" align="center" width="100%" />
 
-## Key Components
+## Ключевые части
 
-- **Stop Reason**: Chat Loop can stop because of "end_turn" or "tool_use"
-- **Tools**: Manages available tools and executes tool calls
-- **Tool Calling Loop**: Agent calls tools, adds results to history, continues conversation
+- **Stop Reason**: цикл останавливается по `end_turn` или из-за `tool_use`
+- **Tools**: реестр инструментов и выполнение вызовов
+- **Tool Calling Loop**: агент вызывает инструменты, результаты попадают в историю, диалог продолжается
 
 
 
@@ -50,7 +50,7 @@ class BaseTool(ABC):
 
 [src/mybot/core/agent.py](src/mybot/core/agent.py)
 
-Integrating Tools into Chat Loop.
+Интеграция инструментов в чат-цикл.
 
 ```python
 class AgentSession:
@@ -80,7 +80,7 @@ class AgentSession:
 ```
 
 
-## Try it out
+## Запуск
 
 ```bash
 cd 01-tools
@@ -95,6 +95,6 @@ uv run my-bot chat
 # [More lines]
 ```
 
-## What's Next
+## Дальше
 
-[Step 02: Skills](../02-skills/) - Add dynamic capability loading with SKILL.md files.
+[Шаг 02: навыки](../02-skills/) — динамическая подгрузка возможностей через SKILL.md

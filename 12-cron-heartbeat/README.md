@@ -1,30 +1,30 @@
-# Step 12: Cron + Heartbeat
+# Шаг 12: Cron и heartbeat
 
-> An Agent work while you are sleeping.
+> Агент работает, пока вы не у компьютера.
 
-## Prerequisites
+## Подготовка
 
-Same as Step 09 - copy the config file and add your API key:
+Как в шаге 09:
 
 ```bash
 cp default_workspace/config.example.yaml default_workspace/config.user.yaml
-# Edit config.user.yaml to add your API key
+# Укажите API-ключ в config.user.yaml
 ```
 
-## What We Will Build
+## Что собираем
 
-Scheduled tasks—the agent can run jobs on a cron schedule. 
+Задачи по расписанию (cron): агент может запускать сценарии по времени.
 
 <img src="12-cron-heartbeat.svg" align="center" width="100%" />
 
 
-## Key Components
+## Ключевые части
 
-- **CRON.md & CronDef** - Cron Job Definition
-- **CronWorker** - Background worker that checks every minute for due jobs
-- **DispatchEvent** - Event type for internal message dispatch
-- **DispatchResultEvent** - Result event returned from dispatched jobs
-- **Cron-Ops Skill** - Skill for creating, listing, and deleting scheduled cron jobs (implemented as a skill to avoid extra tool registry)
+- **CRON.md и CronDef** — описание cron-задачи
+- **CronWorker** — раз в минуту проверяет, что пора выполнить
+- **DispatchEvent** — внутренняя диспетчеризация сообщения
+- **DispatchResultEvent** — результат выполнения
+- **Навык cron-ops** — создание/список/удаление cron без раздувания реестра инструментов
 
 [src/mybot/core/cron_loader.py](src/mybot/core/cron_loader.py)
 
@@ -61,29 +61,29 @@ class CronWorker(Worker):
             await self.context.eventbus.publish(event)
 ```
 
-[default_workspace/crons/hello-world/CRON.md](../default_workspace/skills/cron-ops/SKILL.md)
+[default_workspace/skills/cron-ops/SKILL.md](../default_workspace/skills/cron-ops/SKILL.md)
 
-The Cron Operation functionality is implemented using the **SKILL system** rather than registering dedicated tools which avoids bloating the tool registry.
+Операции с cron реализованы через **систему навыков**, а не отдельные зарегистрированные инструменты.
 
-## Try it out
+## Запуск
 
 ```bash
 cd 12-cron-heartbeat
 uv run my-bot server
 
-# From Channel of your choice:
+# В любом настроенном канале:
 
 # You: Send me some Cat Meme every morning.
 # pickle: I've scheduled a "Cat Meme" cron job you every morning 9 AM. You'll find those meme shortly! *purrs* 🐱
 ```
 
-## Notes
+## Заметки
 
-Openclaw has a HEARTBEAT mechanism apart from CRON system.
+В OpenClaw есть отдельный механизм **HEARTBEAT** помимо CRON.
 
-- Can only have one HEARTBEAT, and heartbeats runs in main session at a regular interval without checking time.
-- Can have multiple CRON, they run in background with respect to cron expressions.
+- Heartbeat один на систему, срабатывает в основной сессии через равные интервалы времени, без cron-выражения.
+- Cron-задач может быть несколько; расписание по выражению cron.
 
-## What's Next
+## Дальше
 
-[Step 13: Multi-Layer Prompts](../13-multi-layer-prompts/) - Responsive system prompt.
+[Шаг 13: многослойные промпты](../13-multi-layer-prompts/) — богатый системный промпт

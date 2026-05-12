@@ -1,0 +1,34 @@
+llm:
+  provider: openai
+  model: gpt-4o-mini
+  api_key: ""
+  api_base: null
+
+default_agent: pickle
+
+agents_path: agents
+skills_path: skills
+crons_path: crons
+memories_path: memories
+event_path: .event
+history_path: .history
+
+heartbeat_seconds: 300
+checkpointer: memory
+
+routing:
+  bindings:
+    - value: "platform-ws:.*"
+      agent: pickle
+    - value: "cron:.*"
+      agent: cookie
+
+channels:
+  enabled: false
+  telegram_bot_token: null
+  discord_bot_token: null
+
+api:
+  enabled: true
+  host: 127.0.0.1
+  port: 8000

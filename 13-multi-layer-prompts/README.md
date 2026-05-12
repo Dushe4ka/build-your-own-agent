@@ -1,26 +1,26 @@
-# Step 13: Multi-Layer Prompts
+# Шаг 13: многослойные промпты
 
-> More Context, More Context, More Context.
+> Больше контекста в системном сообщении.
 
-## Prerequisites
+## Подготовка
 
-Same as Step 09 - copy the config file and add your API key:
+Как в шаге 09:
 
 ```bash
 cp default_workspace/config.example.yaml default_workspace/config.user.yaml
-# Edit config.user.yaml to add your API key
+# Укажите API-ключ в config.user.yaml
 ```
 
-## What We Will Build
+## Что собираем
 
-Rich system prompts assembled from multiple layers—identity, personality, workspace context, runtime info. 
+Системный промпт собирается из слоёв: идентичность, характер, воркспейс, рантайм и подсказка канала.
 
 <img src="13-multi-layer-prompts.svg" align="center" width="100%" />
 
-## Key Components
+## Ключевые части
 
-- **AgentDef** - `soul_md` extension
-- **PromptBuilder** - Assembles all prompt layers into final system prompt
+- **AgentDef** — поле `soul_md`
+- **PromptBuilder** — сборка финального системного промпта
 
 [src/mybot/core/agent_loader.py](src/mybot/core/agent_loader.py)
 
@@ -62,21 +62,21 @@ class PromptBuilder:
         return "\n\n".join(layers)
 ```
 
-### Example Workspace Setup
+### Пример структуры воркспейса
 
-- [default_workspace/agents/pickle/AGENT.md](../default_workspace/agents/pickle/AGENT.md) - Agent identity, capabilities, and behavioral guidelines (with YAML frontmatter for config)
-- [default_workspace/agents/pickle/SOUL.md](../default_workspace/agents/pickle/SOUL.md) - Personality layer defining the agent's character and tone
-- [default_workspace/BOOTSTRAP.md](../default_workspace/BOOTSTRAP.md) - Workspace guide describing directory structure, file purposes, and path templates for agents, skills, crons, and memories
-- [default_workspace/AGENTS.md](../default_workspace/AGENTS.md) - Lists all available agents and provides dispatching patterns for delegating tasks to specialized agents (e.g., memory operations)
+- [default_workspace/agents/pickle/AGENT.md](../default_workspace/agents/pickle/AGENT.md) — роль, возможности, правила (YAML frontmatter)
+- [default_workspace/agents/pickle/SOUL.md](../default_workspace/agents/pickle/SOUL.md) — тон и характер
+- [default_workspace/BOOTSTRAP.md](../default_workspace/BOOTSTRAP.md) — устройство каталогов и шаблоны путей
+- [default_workspace/AGENTS.md](../default_workspace/AGENTS.md) — список агентов и паттерны делегирования
 
 
-## Try it out
+## Запуск
 
 ```bash
 cd 13-multi-layer-prompts
 uv run my-bot server
 
-# From Channel of your choice:
+# В канале:
 
 # You: When are Where are we talking?
 # pickle: Meow! Let me check... We're chatting right now via Telegram! *twitches ears*
@@ -84,10 +84,10 @@ uv run my-bot server
 # The current time is 2026-03-13 at 23:04:45. So we're here, in this conversation, happening in real-time. 🐱
 ```
 
-## Note
+## Заметка
 
-This architecture is extensible - more prompt layers can be added as needed. For example, a **memory layer** could inject relevant memories from past conversations, providing context about the user's preferences, ongoing projects, or historical interactions. 
+Архитектуру можно расширять новыми слоями — например, **слой памяти** с релевантными фрагментами из прошлых разговоров.
 
-## What's Next
+## Дальше
 
-[Step 14: Post Message Back](../14-post-message-back/) - Agent-initiated communication.
+[Шаг 14: исходящие сообщения от агента](../14-post-message-back/) — первое слово за агентом

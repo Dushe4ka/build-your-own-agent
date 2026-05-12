@@ -1,71 +1,71 @@
-# Build Your Own OpenClaw
+# Собери свой OpenClaw
 
-A step-by-step tutorial to build your own AI agent, from a simple chat loop to a lightweight version of [OpenClaw](https://github.com/openclaw/openclaw).
+Пошаговый туториал: от простого чат-цикла до облегчённой версии [OpenClaw](https://github.com/openclaw/openclaw).
 
 <img src="Cover.png" style="width: 100%;">
 
-## Overview
+## Обзор
 
-**18 progressive steps** that teach you how to build an minimal version of OpenClaw. Each step includes:
+**18 последовательных шагов** — как собрать минимальную версию OpenClaw. На каждом шаге:
 
-- A `README.md` going through key components and design decision.
-- A Runnable codebase.
+- `README.md` с ключевыми идеями и решениями по дизайну.
+- Рабочий код, который можно запускать.
 
-**Example Project:** [pickle-bot](https://github.com/czl9707/pickle-bot) - our reference implementation
+**Пример проекта:** [pickle-bot](https://github.com/czl9707/pickle-bot) — эталонная реализация.
 
-## Tutorial Structure
+## Структура туториала
 
-### Phase 1: Capable Single Agent (Steps 0-6)
-Build a fully-functional agent that can chat, use tools, learn skills, remember conversations, and access the internet.
+### Фаза 1: один способный агент (шаги 0–6)
+Полноценный агент: чат, инструменты, навыки, память диалога, интернет.
 
-- [**00-chat-loop**](./00-chat-loop/) - Just a Chat Loop
-- [**01-tools**](./01-tools/) - Give your agent a tool.
-- [**02-skills**](./02-skills/) - Extend your agent with `SKILL.md`
-- [**03-persistence**](./03-persistence/) - Save your conversations.
-- [**04-slash-commands**](./04-slash-commands/) - Direct user control over sessions.
-- [**05-compaction**](./05-compaction/) - Pack you history and carry on...
-- [**06-web-tools**](./06-web-tools/) - Your Agent want to see the bigger world.
+- [**00-chat-loop**](./00-chat-loop/) — просто чат-цикл
+- [**01-tools**](./01-tools/) — дать агенту инструмент
+- [**02-skills**](./02-skills/) — расширение через `SKILL.md`
+- [**03-persistence**](./03-persistence/) — сохранение переписки
+- [**04-slash-commands**](./04-slash-commands/) — слэш-команды и сессии
+- [**05-compaction**](./05-compaction/) — сжатие истории и дальше без лимита контекста
+- [**06-web-tools**](./06-web-tools/) — агент смотрит за пределы файловой системы
 
-### Phase 2: Event-Driven Architecture (Steps 7-10)
-Refactor to event-driven architecture for scalability and multi-platform support.
+### Фаза 2: событийная архитектура (шаги 7–10)
+Рефакторинг под события: масштаб и несколько платформ.
 
-- [**07-event-driven**](./07-event-driven/) - Expose you agent beyond CLI.
-- [**08-config-hot-reload**](./08-config-hot-reload/) - Edit without restart.
-- [**09-channels**](./09-channels/) - Talk to your agent from on your phone.
-- [**10-websocket**](./10-websocket/) - Want to interact with you agent programatically?
+- [**07-event-driven**](./07-event-driven/) — агент не только в CLI
+- [**08-config-hot-reload**](./08-config-hot-reload/) — правки конфига без перезапуска
+- [**09-channels**](./09-channels/) — Telegram и другие каналы
+- [**10-websocket**](./10-websocket/) — программный доступ по WebSocket
 
-### Phase 3: Autonomous & Multi-Agent (Steps 11-15)
-Add scheduled tasks, agent collaboration, and intelligent routing.
+### Фаза 3: автономность и мультиагент (шаги 11–15)
+Расписание, сотрудничество агентов, маршрутизация.
 
-- [**11-multi-agent-routing**](./11-multi-agent-routing/) - Route right job to right agent.
-- [**12-cron-heartbeat**](./12-cron-heartbeat/) - An Agent work while you are sleeping.
-- [**13-multi-layer-prompts**](./13-multi-layer-prompts/) - More Context, More Context, More Context.
-- [**14-post-message-back**](./14-post-message-back/) - Your Agent want to Speak to you.
-- [**15-agent-dispatch**](./15-agent-dispatch/) - Your Agent want friends to work with!
+- [**11-multi-agent-routing**](./11-multi-agent-routing/) — нужная задача нужному агенту
+- [**12-cron-heartbeat**](./12-cron-heartbeat/) — агент работает, пока вы спите
+- [**13-multi-layer-prompts**](./13-multi-layer-prompts/) — больше контекста в системном промпте
+- [**14-post-message-back**](./14-post-message-back/) — агент сам пишет первым
+- [**15-agent-dispatch**](./15-agent-dispatch/) — делегирование субагентам
 
-### Phase 4: Production & Scale (Steps 16-17)
-Features for reliability and long-term memory.
+### Фаза 4: продакшен и масштаб (шаги 16–17)
+Надёжность и долговременная память.
 
-- [**16-concurrency-control**](./16-concurrency-control/) - Too many Pickle are running at the same time?
-- [**17-memory**](./17-memory/) - Remember me!
+- [**16-concurrency-control**](./16-concurrency-control/) — не запускать слишком много агентов сразу
+- [**17-memory**](./17-memory/) — запомни меня
 
-## How to Use This Tutorial
+## Как пользоваться туториалом
 
-### Configure API Keys
+### Ключи API
 
-Before running any step, you need to configure your API keys:
+Перед запуском любого шага настройте ключи:
 
-1. **Copy the example config:**
+1. **Скопируйте пример конфига:**
    ```bash
    cp default_workspace/config.example.yaml default_workspace/config.user.yaml
    ```
 
-2. **Edit `config.user.yaml`** with your API keys:
-   - See [LiteLLM providers](https://docs.litellm.ai/docs/providers) for the full list of supported providers
-   - Check out [Provider Examples](PROVIDER_EXAMPLES.md) for some examples
+2. **Отредактируйте `config.user.yaml`** — укажите ключи провайдеров:
+   - Список провайдеров: [LiteLLM providers](https://docs.litellm.ai/docs/providers)
+   - Примеры: [Provider Examples](PROVIDER_EXAMPLES.md)
 
-3. Just follow each steps, read and try it out.
+3. Идите по шагам: читайте README и запускайте код.
 
-## Contributing
+## Вклад
 
-Each step is implemented in a separate session. Feel free to suggest improvements!
+Каждый шаг делался в отдельной сессии. Предложения по улучшению приветствуются.

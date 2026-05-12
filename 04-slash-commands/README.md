@@ -1,33 +1,33 @@
-# Step 04: Slash Commands
+# Шаг 04: слэш-команды
 
-> Direct user control over sessions.
+> Прямое управление сессией из чата.
 
-## Prerequisites
+## Подготовка
 
-Same as Step 00 - copy the config file and add your API key:
+Как в шаге 00:
 
 ```bash
 cp default_workspace/config.example.yaml default_workspace/config.user.yaml
-# Edit config.user.yaml to add your API key
+# Отредактируйте config.user.yaml и укажите API-ключ
 ```
 
-## What We will Build?
+## Что собираем
 
-Deterministic functionality invoked in chat, such as `/help`, `/skills`, and `/session` .
+Детерминированные команды вроде `/help`, `/skills`, `/session`.
 
-### Architecture
+### Архитектура
 
 <img src="04-slash-commands.svg" align="center" width="100%" />
 
-## Key Components
+## Ключевые части
 
-- **Command**: Base class for slash commands (async execute method)
-- **CommandRegistry**: Registers and dispatches commands
-- **Commands**: `/help`, `/skills`, `/session`
+- **Command**: базовый класс слэш-команды (async `execute`)
+- **CommandRegistry**: регистрация и диспетчеризация
+- **Команды**: `/help`, `/skills`, `/session`
 
 
 
-[src/mybot/core/commands/base.py](src/mybot/core/commands/base.py) - New file
+[src/mybot/core/commands/base.py](src/mybot/core/commands/base.py) — новый файл
 
 ```python
 class Command(ABC):
@@ -43,7 +43,7 @@ class Command(ABC):
         pass
 ```
 
-[src/mybot/core/commands/registry.py](src/mybot/core/commands/registry.py) - New file
+[src/mybot/core/commands/registry.py](src/mybot/core/commands/registry.py) — новый файл
 
 ```python
 class CommandRegistry:
@@ -54,7 +54,7 @@ class CommandRegistry:
         """Parse and execute a slash command. Returns None if not a command."""
 ```
 
-[src/mybot/cli/chat.py](src/mybot/cli/chat.py) - Add command dispatch
+[src/mybot/cli/chat.py](src/mybot/cli/chat.py) — диспетчер команд
 
 ```python
  async def run(self) -> None:
@@ -76,17 +76,16 @@ class CommandRegistry:
 
 ```
 
-## Notes
+## Заметки
 
-Slash commands may or may not be added to the session history (message log sent to the LLM). This is a design decision — commands are user controls, not conversation content. Either approach is valid. The choice depends on your use case.
+Слэш-команды можно добавлять в историю сессии (в поток сообщений к LLM) или не добавлять — это проектное решение: команды — это управление, а не содержание диалога. Оба варианта допустимы.
 
-## Try it out
+## Запуск
 
 ```bash
 cd 04-slash-commands
 uv run my-bot chat
 
-# Try the commands:
 # You: /help
 # **Available Commands:**
 # /help, /? - Show available commands
@@ -100,6 +99,6 @@ uv run my-bot chat
 # **Messages:** 0
 ```
 
-## What's Next
+## Дальше
 
-[Step 05: Compaction](../05-compaction/) - Keep Talking...
+[Шаг 05: сжатие контекста](../05-compaction/) — длинные диалоги без обрыва

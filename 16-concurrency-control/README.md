@@ -1,26 +1,26 @@
-# Step 16: Concurrency Control
+# Шаг 16: контроль параллелизма
 
-> Too many Pickle are running at the same time?
+> Слишком много копий агента одновременно?
 
-## Prerequisites
+## Подготовка
 
-Same as Step 09 - copy the config file and add your API key:
+Как в шаге 09:
 
 ```bash
 cp default_workspace/config.example.yaml default_workspace/config.user.yaml
-# Edit config.user.yaml to add your API key
+# Укажите API-ключ в config.user.yaml
 ```
 
-## What We Will Build
+## Что собираем
 
-Prevent resource exhaustion by limiting how many instances of an agent can run simultaneously.
+Ограничение числа одновременных запусков одного агента, чтобы не исчерпать ресурсы.
 
 <img src="16-concurrency-control.svg" align="center" width="100%" />
 
-## Key Components
+## Ключевые части
 
-- **AgentDef.max_concurrency** - Configurable per-agent limit
-- **Semaphore Based Concurrency Control** - Blocks when concurrency limit reached
+- **AgentDef.max_concurrency** — лимит на агента
+- **Семафор** — блокировка при достижении лимита
 
 
 [src/mybot/server/agent_worker.py](src/mybot/server/agent_worker.py)
@@ -47,18 +47,18 @@ class AgentWorker(SubscriberWorker):
         return self._semaphores[agent_def.id]
 ```
 
-## Try it out
+## Запуск
 
-`Cookie` has `max_concurrency` as 1, dispatch from two different source (Non-cli) should trigger this. 
+У `Cookie` задан `max_concurrency: 1`; два параллельных запроса из разных источников (не CLI) должны проявить ограничение.
 
-## Note
+## Заметка
 
-Concurrency control can be implemented using different granularities depending on your use case:
+Параллелизм можно резать по-разному:
 
-- **By Agent** (shown here) - Limits concurrent executions per agent type. Useful when certain agents are resource-intensive or have rate limits.
-- **By Source** - Limits concurrent requests from the same user/client. Useful for preventing abuse or ensuring fair resource distribution.
-- **By Priority** - Different concurrency limits for different priority levels. High-priority tasks could have reserved capacity.
+- **По агенту** (как здесь) — лимит на тип агента при тяжёлых задачах или квотах API.
+- **По источнику** — защита от злоупотребления одним клиентом.
+- **По приоритету** — разные лимиты для разных классов задач.
 
-## What's Next
+## Дальше
 
-[Step 17: Memory](../17-memory/) - Long-term knowledge system.
+[Шаг 17: память](../17-memory/) — долговременные знания

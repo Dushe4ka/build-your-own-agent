@@ -1,35 +1,34 @@
-# Step 09: Channels
+# Шаг 09: каналы (Channels)
 
-> Talk to your agent from on your phone.
+> Пишите агенту с телефона или из мессенджера.
 
-## Prerequisites
+## Подготовка
 
 ```bash
 cp default_workspace/config.example.yaml default_workspace/config.user.yaml
-# Edit config.user.yaml to add your API keys
-# config Telegram Bot Token
+# Укажите ключи в config.user.yaml
+# Токен Telegram-бота и т.д.
 ```
-## What We Will Build
+## Что собираем
 
-Now you can talk to your agent from Telegram, Discord, or any platform. 
+Общение через Telegram, Discord и другие платформы.
 
 <img src="09-channels.svg" align="center" width="100%" />
 
-- User sends message via platform (Telegram, Discord)
-- Channel receives message and creates EventSource
-- ChannelWorker publishes InboundEvent to EventBus
-- AgentWorker processes event and generates response
-- AgentWorker publishes OutboundEvent to EventBus
-- DeliveryWorker receives OutboundEvent
-- DeliveryWorker looks up session's source and sends via appropriate channel
+- Пользователь пишет в платформу
+- Канал принимает сообщение и создаёт EventSource
+- ChannelWorker публикует InboundEvent в EventBus
+- AgentWorker обрабатывает событие и формирует ответ
+- Публикуется OutboundEvent
+- DeliveryWorker находит источник сессии и отправляет ответ в нужный канал
 
-## Key Components
+## Ключевые части
 
-- **EventSource** - Abstract base for platform-specific event sources (CLI, Telegram, Discord)
-- **Channel** - Abstract base for messaging platforms with run/reply/stop interface
-- **ChannelWorker** - Manages multiple channels and publishes InboundEvents
-- **DeliveryWorker** - Subscribes to OutboundEvents and delivers via appropriate channel
-- **Event Persistence** - Outbound Event Persistence and failure recovery preventing message lose.
+- **EventSource** — абстракция источника (CLI, Telegram, Discord)
+- **Channel** — абстракция платформы: run / reply / stop
+- **ChannelWorker** — несколько каналов → InboundEvent
+- **DeliveryWorker** — OutboundEvent → доставка в канал
+- **Персистентность исходящих** — чтобы не терять сообщения при сбоях
 
 
 [src/mybot/channel/base.py](src/mybot/channel/base.py)
@@ -98,9 +97,9 @@ class ChannelWorker(Worker):
         return session.session_id
 ```
 
-- Each EventSource (e.g., "platform-telegram:123:456") maps to one session
-- First message creates session, subsequent messages reuse it
-- Session ID cached in config.runtime.yaml
+- Каждый EventSource (например `platform-telegram:123:456`) сопоставлен одной сессии
+- Первое сообщение создаёт сессию, следующие переиспользуют её
+- ID сессии кэшируется в `config.runtime.yaml`
 
 [src/mybot/server/delivery_worker.py](src/mybot/server/delivery_worker.py)
 
@@ -121,7 +120,7 @@ class DeliveryWorker(SubscriberWorker):
         self.context.eventbus.ack(event)
 ```
 
-[src/mybot/core/eventbus.py](src/mybot/core/eventbus.py.py)
+[src/mybot/core/eventbus.py](src/mybot/core/eventbus.py)
 
 ``` python
 class EventBus(Worker):
@@ -152,26 +151,26 @@ class EventBus(Worker):
             final_path.unlink()
 ```
 
-- **Outbound Event Persistence Flow**:
-  - `EventBus.publish()` queues event to internal asyncio queue
-  - `EventBus._dispatch()` is called for each event
-  - `_persist_outbound()` writes OutboundEvent to disk atomically (tmp file + fsync + rename)
-  - `_notify_subscribers()` delivers event to all subscribers (e.g., DeliveryWorker)
+- **Поток персистентности исходящих**:
+  - `EventBus.publish()` кладёт событие во внутреннюю очередь asyncio
+  - `EventBus._dispatch()` обрабатывает каждое событие
+  - `_persist_outbound()` атомарно пишет OutboundEvent на диск (tmp + fsync + rename)
+  - `_notify_subscribers()` отдаёт событие подписчикам (например DeliveryWorker)
 
-- **Failure Recovery Flow**:
-  - On EventBus startup, `_recover()` scans pending directory for `.json` files
-  - Each pending event is deserialized and re-dispatched to subscribers
-  - Only after successful delivery does DeliveryWorker call `eventbus.ack(event)`
-  - `ack()` deletes the persisted file, confirming delivery is complete
+- **Восстановление после сбоя**:
+  - При старте EventBus `_recover()` сканирует каталог pending на `.json`
+  - Каждое отложенное событие десериализуется и снова уходит подписчикам
+  - После успешной доставки DeliveryWorker вызывает `eventbus.ack(event)`
+  - `ack()` удаляет файл — доставка подтверждена
 
-## Try it out
+## Запуск
 
 ```bash
 cd 09-channels
 uv run my-bot server
-# Send message from the channel of your choice.
+# Отправьте сообщение из настроенного канала.
 ```
 
-## What's Next
+## Дальше
 
-[Step 10: WebSocket](../10-websocket/)  - real-time web interface for interacting with agents.
+[Шаг 10: WebSocket](../10-websocket/) — программный доступ в реальном времени

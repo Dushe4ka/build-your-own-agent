@@ -1,38 +1,38 @@
-# Step 03: Persistence
+# Шаг 03: персистентность
 
-> Save your conversations.
-Save and restore conversation history so the agent remembers past interactions.
+> Сохраняйте переписку.
+Сохранение и восстановление истории, чтобы агент помнил прошлые сессии.
 
-## Prerequisites
+## Подготовка
 
-Same as Step 00 - copy the config file and add your API key:
+Как в шаге 00:
 
 ```bash
 cp default_workspace/config.example.yaml default_workspace/config.user.yaml
-# Edit config.user.yaml to add your API key
+# Отредактируйте config.user.yaml и укажите API-ключ
 ```
 
-## What We will Build?
+## Что собираем
 
 <img src="03-persistence.svg" align="center" width="100%" />
 
-File System Structure:
+Структура на диске:
 
 ```
 .history/
-├── index.jsonl              # Session metadata
+├── index.jsonl              # Метаданные сессий
 └── sessions/
-    └── {session_id}.jsonl   # Messages (one file per session)
+    └── {session_id}.jsonl   # Сообщения (файл на сессию)
 ```
 
-## Key Components
+## Ключевые части
 
-- **.history/index.jsonl**: JSONL file-based index for sessions, including metadata
-- **.history/sessions/{id}.jsonl**: JSONL file-based storage for messages
+- **.history/index.jsonl**: индекс сессий в формате JSONL
+- **.history/sessions/{id}.jsonl**: сообщения сессии в JSONL
 
 
 
-[src/mybot/core/history.py](src/mybot/core/history.py) - New file
+[src/mybot/core/history.py](src/mybot/core/history.py) — новый файл
 
 ```python
 class HistoryStore:
@@ -47,16 +47,16 @@ class HistoryStore:
 ```
 
 
-## Try it out
+## Запуск
 
 ```bash
 cd 03-persistence
 uv run my-bot chat
 
-# Each run starts a new session
-# Messages are saved to .history/ directory
+# Каждый запуск — новая сессия
+# Сообщения пишутся в каталог .history/
 ```
 
-## What's Next
+## Дальше
 
-[Step 04: Slash Commands](../04-slash-commands/) - Direct Commands Invokation
+[Шаг 04: слэш-команды](../04-slash-commands/) — явные команды в чате

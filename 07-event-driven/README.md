@@ -1,28 +1,28 @@
-# Step 07: Event-Driven Architecture
+# Шаг 07: событийная архитектура
 
-> Expose you agent beyond CLI.
+> Агент за пределами CLI.
 
-## Prerequisites
+## Подготовка
 
-Same as Step 06 - copy the config file and add your API key:
+Как в шаге 06:
 
 ```bash
 cp default_workspace/config.example.yaml default_workspace/config.user.yaml
-# Edit config.user.yaml to add your API keys
+# Укажите ключи в config.user.yaml
 ```
 
-## What We Will Build
+## Что собираем
 
-A major architectural shift. The event bus pattern that decouples message sources from agent execution, setting the groundwork for later steps.
+Крупный архитектурный сдвиг: шина событий отделяет источники сообщений от выполнения агента — основа для следующих шагов.
 
 <img src="07-event-driven.svg" align="center" width="100%" />
 
-## Key Components
+## Ключевые части
 
-- **EventBus** - Central pub/sub for event distribution
-- **Events** - InboundEvent, OutboundEvent
-- **Workers** - Background tasks that process events
-- **AgentWorker** - Handles InboundEvent → executes agent session → emits OutboundEvent
+- **EventBus** — центральный pub/sub
+- **Events** — InboundEvent, OutboundEvent
+- **Workers** — фоновые задачи по событиям
+- **AgentWorker** — InboundEvent → сессия агента → OutboundEvent
 
 
 
@@ -96,12 +96,12 @@ class AgentWorker(SubscriberWorker):
         await self.context.eventbus.publish(result)
 ```
 
-## Try it out
+## Запуск
 
-Actually nothing should be different from previous step...
+Поведение для пользователя может не отличаться от предыдущего шага.
 
-Impatient reader can skip to [Step 09: Channels](../09-channels/).
+Нетерпеливым можно сразу перейти к [шагу 09: каналы](../09-channels/).
 
-## What's Next
+## Дальше
 
-[Step 08: Config Hot Reload](../08-config-hot-reload/) - Config Merging and Config Hot Reload
+[Шаг 08: горячая перезагрузка конфига](../08-config-hot-reload/) — слияние конфигов и reload без рестарта

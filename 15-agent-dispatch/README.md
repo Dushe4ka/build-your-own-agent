@@ -1,25 +1,25 @@
-# Step 15: Agent Dispatch
+# Шаг 15: диспетчеризация субагентов
 
-> Your Agent want friends to work with!
+> Агенту нужны «коллеги».
 
-## Prerequisites
+## Подготовка
 
-Same as Step 09 - copy the config file and add your API key:
+Как в шаге 09:
 
 ```bash
 cp default_workspace/config.example.yaml default_workspace/config.user.yaml
-# Edit config.user.yaml to add your API key
+# Укажите API-ключ в config.user.yaml
 ```
 
-## What We Will Build
+## Что собираем
 
-Agents can delegate work to other agents. 
+Основной агент может делегировать задачи другим агентам.
 
 <img src="15-agent-dispatch.svg" align="center" width="100%" />
 
-## Key Components
+## Ключевые части
 
-- **subagent_tool** - Factory that creates a dispatch tool with dynamic schema
+- **subagent_tool** — фабрика инструмента с динамической схемой
 
 [src/mybot/tools/subagent_tool.py](src/mybot/tools/subagent_tool.py)
 
@@ -89,17 +89,15 @@ def create_subagent_dispatch_tool(
     return subagent_dispatch
 ```
 
-### How the Dispatch Mechanism Works
+### Как это устроено
 
-The dispatch mechanism relies on the **eventbus** pattern for communication between agents. Here's the flow:
-
-1. **Publish**: When the main agent calls `subagent_dispatch`, it publishes a `DispatchEvent` to the eventbus containing the task and session information.
-2. **Subscribe**: A temporary handler subscribes to `DispatchResultEvent` events, filtering by the session ID to receive only the response for this specific dispatch.
-3. **Await**: The main agent awaits a future that gets resolved when the subagent completes its work and publishes a `DispatchResultEvent`.
-4. **Cleanup**: After receiving the result, the handler unsubscribes from the eventbus.
+1. **Публикация**: при вызове `subagent_dispatch` в шину уходит `DispatchEvent` с задачей и сессией.
+2. **Подписка**: временный обработчик слушает `DispatchResultEvent` и фильтрует по `session_id` субагента.
+3. **Ожидание**: основной агент ждёт future, пока субагент не опубликует результат.
+4. **Очистка**: после ответа обработчик отписывается.
 
 
-## Try it out
+## Запуск
 
 ```bash
 cd 15-agent-dispatch
@@ -114,15 +112,13 @@ uv run my-bot chat
 # ...
 ```
 
-## Notes
+## Заметки
 
-### Alternative Multi-Agent Patterns
+### Другие паттерны мультиагентности
 
-Direct subagent dispatching is just one approach to multi-agent orchestration. Here are some other common patterns:
+- **Общие списки задач**: координация через очередь или БД без прямого «агент–агент».
+- **Tmux/Screen**: несколько процессов; навык по tmux даёт координацию задач снизу вверх.
 
-- **Shared Task Lists**: Agents coordinate by reading from and writing to a shared task queue or database. Each agent picks up tasks as they become available, agent never talk to agent directly.
-- **Tmux/Screen Sessions**: `tmux` allow us running multiple processes. A Tmux skill can be provided to agent to guide it execute multiple tasks, achieving multi-agent to some extent. 
+## Дальше
 
-## What's Next
-
-[Step 16: Concurrency Control](../16-concurrency-control/) - Rate limiting and queue management.
+[Шаг 16: контроль параллелизма](../16-concurrency-control/) — лимиты и очереди

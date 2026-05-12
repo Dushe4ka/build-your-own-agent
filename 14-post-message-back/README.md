@@ -1,26 +1,26 @@
-# Step 14: Post Message Back
+# Шаг 14: исходящее сообщение (post back)
 
-> Your Agent want to Speak to you.
+> Агент может написать первым.
 
-## Prerequisites
+## Подготовка
 
-Same as Step 09 - copy the config file and add your API key:
+Как в шаге 09:
 
 ```bash
 cp default_workspace/config.example.yaml default_workspace/config.user.yaml
-# Edit config.user.yaml to add your API key
+# Укажите API-ключ в config.user.yaml
 ```
 
-## What We Will Build
+## Что собираем
 
-The agent can now initiate messages to you, not just respond, especially when running in a cron job context.
+Агент инициирует сообщения пользователю, а не только отвечает — удобно для cron и напоминаний.
 
 <img src="14-post-message-back.svg" align="center" width="100%" />
 
-## Key Components
+## Ключевые части
 
-- **post_message_tool** - Factory that creates the tool when channels enabled
-- **DeliveryWorker** - Handles OutboundEvent delivery to platforms
+- **post_message_tool** — фабрика инструмента при включённых каналах
+- **DeliveryWorker** — доставка OutboundEvent на платформы
 
 [src/mybot/tools/post_message_tool.py](src/mybot/tools/post_message_tool.py)
 
@@ -39,26 +39,26 @@ async def post_message(content: str, session: "AgentSession") -> str:
 return post_message
 ```
 
-## Try it out
+## Запуск
 
 ```bash
 cd 14-post-message-back
 uv run my-bot server
 
-# From Channel of your choice:
+# В канале:
 
 # You: Say Hi to me after 5 minutes.
 # pickle: I've scheduled a one-time "Hi" for you in about 2 minutes. You'll hear from me shortly! *purrs* ✅
 
-# roughly 5 mins later
+# примерно через 5 минут
 
 # pickle: Hi there! 👋 Just wanted to pop in and say hello! Hope you're having a wonderful day!
 ```
 
-## Notes
+## Заметки
 
-`post_message` tool is only available in Cron job.
+Инструмент `post_message` в этой реализации доступен в контексте cron-задач.
 
-## What's Next
+## Дальше
 
-[Step 15: Agent Dispatch](../15-agent-dispatch/) - Multi-agent collaboration.
+[Шаг 15: диспетчеризация агентов](../15-agent-dispatch/) — субагенты и совместная работа

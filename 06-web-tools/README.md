@@ -1,28 +1,28 @@
-# Step 06: Web Tools
+# Шаг 06: веб-инструменты
 
-> Your Agent wants to see the bigger world.
-> At the root, they are just two new tools.
+> Агент смотрит шире локальной папки.
+> По сути это два новых инструмента.
 
-## Prerequisites
+## Подготовка
 
 ```bash
 cp default_workspace/config.example.yaml default_workspace/config.user.yaml
-# Edit config.user.yaml to add your API key
-# Uncomment websearch and webread sections
-# Add your websearch api key
+# Отредактируйте config.user.yaml: API-ключ LLM
+# Раскомментируйте секции websearch и webread
+# Добавьте ключ для веб-поиска
 ```
 
-## What We Will Build
+## Что собираем
 
-An LLM may know how to write Python, but it cannot know the latest trends in the Python ecosystem. This opens up the world beyond the local file system and the LLM's training data.
+LLM может знать Python, но не свежие новости экосистемы. Поиск и чтение страниц выводят агента за пределы ФС и даты обучения.
 
 <img src="06-web-tools.svg" align="center" width="100%" />
 
-## Key Components
+## Ключевые части
 
-- **WebSearchProvider**: Web search providers.
-- **WebReadProvider**: Web reading providers.
-- **Tools**: `websearch` and `webread` tools.
+- **WebSearchProvider**: провайдеры поиска
+- **WebReadProvider**: провайдеры чтения страниц
+- **Инструменты**: `websearch` и `webread`
 
 
 
@@ -67,7 +67,7 @@ async def webread(url: str, session: "AgentSession") -> str:
     return f"**{result.title}**\n\n{result.content}"
 ```
 
-## Try it out
+## Запуск
 
 ```bash
 cd 06-web-tools
@@ -89,6 +89,6 @@ uv run my-bot chat
 # Which one were you curious about?
 ```
 
-## What's Next
+## Дальше
 
-[Step 07: Event-Driven](../07-event-driven/) - The great refactor to event-based architecture
+[Шаг 07: событийная архитектура](../07-event-driven/) — большой рефакторинг под события
